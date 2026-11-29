@@ -352,6 +352,10 @@ button {
   background: repeating-linear-gradient(135deg, #16201d 0 14px, #121a18 14px 28px);
   border: 1px dashed var(--line-3);
 }
+.media--fill {
+  height: 100%;
+  border-radius: 0;
+}
 .media--empty svg {
   color: var(--green);
   opacity: 0.7;
@@ -1277,6 +1281,10 @@ button {
   border: 1px solid var(--line-2);
   min-height: 100%;
   aspect-ratio: 16 / 9;
+}
+.video--photo {
+  aspect-ratio: auto;
+  min-width: 0;
 }
 .video iframe {
   width: 100%;

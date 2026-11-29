@@ -5,14 +5,14 @@ Para reemplazarlo solo copia el archivo **con el nombre exacto** en la carpeta i
 
 Recomendaciones: fotos horizontales de mínimo 1600 px de ancho, JPG o WebP de menos de 400 KB, mismo fondo oscuro en todas.
 
-## `public/media/minisumo/` y `public/media/line-follower/`
+## `public/media/minisumo-rc/` y `public/media/line-follower/`
 
 | Archivo | Qué es | Dónde aparece |
 |---|---|---|
 | `cover.jpg` | Robot completo, vista 3/4 (minisumo) o en la pista desde arriba (velocista). Proporción 16:11 | Tarjeta del carrusel |
 | `pcb-3d.png` | Render 3D de la PCB desde Altium, fondo transparente, 16:9 | Portada del proyecto |
 | `pcb-assembled.jpg` | PCB ensamblada, vista superior, 4:3 | Galería |
-| `side.jpg` (minisumo) / `sensor-array.jpg` (velocista) | Vista lateral / detalle de la regleta, 4:3 | Galería |
+| `controller.jpg` (minisumo) / `sensor-array.jpg` (velocista) | Robot con el control de PlayStation / detalle de la regleta, 4:3 | Galería |
 | `schematic.png` | Hoja principal del esquemático, 4:3 | Galería |
 | `podium.jpg` | Podio, trofeo o certificado, 4:3 | Galería |
 | `schematic.pdf` | Esquemático completo | Botón "Esquemático (PDF)" |
@@ -20,6 +20,21 @@ Recomendaciones: fotos horizontales de mínimo 1600 px de ancho, JPG o WebP de m
 
 **Video:** súbelo a YouTube como "no listado" y pega el ID en `src/data/projects.js`, campo `youtube` del robot
 (el ID es lo que va después de `watch?v=` en la URL).
+
+## `public/media/venaguia/` (proyecto de grado)
+
+| Archivo | Qué es | Dónde aparece |
+|---|---|---|
+| `cover.jpg` | Dispositivo anclado a la jeringa, 16:11 | Tarjeta del carrusel |
+| `pcb-3d.png` | Render 3D de la PCB, fondo transparente, 16:9 | Portada del proyecto |
+| `prototype.jpg` | Prototipo completo con ambos dispositivos, 16:9 | Espacio grande de la galería (en lugar del video) |
+| `pcb-assembled.jpg` | PCB ensamblada, 4:3 | Galería |
+| `led-indicator.jpg` | Indicación LED de ángulo encendida, 4:3 | Galería |
+| `enclosure.jpg` | Foto o render de la carcasa, 4:3 | Galería |
+| `ir-prototype.jpg` | Prototipo infrarrojo de detección de venas, 4:3 | Galería |
+| `schematic.pdf`, `layer-top.png`, `layer-bottom.png`, `layer-silk.png` | Igual que en los robots | Botón PDF y explorador de PCB |
+
+**Publicación del periódico:** pega la URL en `src/data/projects.js`, campo `links.press` de VenaGuía. El botón "Leer la publicación" aparece solo cuando hay URL.
 
 **Explorador de PCB:** cuando subas las capas reales, ajusta las posiciones `x` / `y` (en %) de los puntos numerados en `hotspots`, dentro de `src/data/projects.js`.
 

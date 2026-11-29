@@ -66,10 +66,9 @@ const site = {
   ],
 
   achievements: [
-    { value: { en: 'Winner', es: 'Campeón' }, label: 'Robotic People' },
-    { value: { en: 'Winner', es: 'Campeón' }, label: 'Universidad Nacional' },
-    { value: { en: 'Titles', es: 'Títulos' }, label: { en: 'Tournaments in Cartagena', es: 'Torneos en Cartagena' } },
-    { value: { en: 'International', es: 'Internacional' }, label: { en: 'Competed in Brazil', es: 'Competencia en Brasil' } },
+    { value: { en: 'Champion', es: 'Campeón' }, label: 'Robotic People · Cartagena' },
+    { value: { en: 'Champion', es: 'Campeón' }, label: 'Universidad Nacional' },
+    { value: { en: 'International', es: 'Internacional' }, label: { en: 'RSM Brazil · 2nd round', es: 'RSM Brasil · 2.ª ronda' } },
   ],
 
   about: {

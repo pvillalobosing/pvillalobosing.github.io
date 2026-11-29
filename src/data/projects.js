@@ -1,6 +1,9 @@
-// The five portfolio projects.
+// The portfolio projects (the carousel shows them in this order).
 //
-// kind: 'robot' -> full project page (photos, PCB viewer, video)
+// kind: 'robot' -> full project page (photos, PCB viewer, video). Used for every
+//                  project you can show openly, not only robots.
+// links.code: false hides the GitHub button; links.press shows an article button.
+// media.feature: a photo shown in the video slot when there is no video.
 // kind: 'case'  -> confidential case study (block diagram, no photos)
 //
 // IMAGES: put each file in public/media/<project id>/ with the exact name
@@ -10,67 +13,69 @@
 
 const projects = [
   {
-    id: 'minisumo',
+    id: 'minisumo-rc',
     kind: 'robot',
-    title: { en: 'Mini-sumo robot', es: 'Robot minisumo' },
+    title: { en: 'RC mini-sumo robot', es: 'Robot minisumo RC' },
+    cardTitle: { en: 'RC mini-sumo robot', es: 'Minisumo RC' },
     eyebrow: { en: 'COMPETITION ROBOTICS · UNIVERSITY', es: 'ROBÓTICA DE COMPETENCIA · UNIVERSIDAD' },
     line: {
-      en: 'Autonomous 500 g fighter: custom PCB, infrared opponent search and edge detection.',
-      es: 'Luchador autónomo de 500 g: PCB propia, búsqueda del rival por infrarrojo y detección del borde.',
+      en: 'Radio-controlled 500 g fighter: ESP32, PlayStation controller over Bluetooth and a 4-layer PCB.',
+      es: 'Luchador radiocontrolado de 500 g: ESP32, control de PlayStation por Bluetooth y PCB de 4 capas.',
     },
     summary: {
-      en: 'An autonomous robot that finds its opponent with infrared sensors and stays inside the ring using line sensors. I designed the PCB and wrote the firmware, and took it to national and international tournaments.',
-      es: 'Un robot autónomo que encuentra al rival con sensores infrarrojos y se mantiene dentro del ring con sensores de línea. Diseñé la PCB, escribí el firmware y lo llevé a torneos nacionales e internacionales.',
+      en: 'A remote-controlled mini-sumo driven with a PlayStation controller over Bluetooth. I designed the 4-layer PCB in Altium and wrote the firmware, with smooth control and several driving modes. It won Robotic People in Cartagena and competed internationally at RSM in Brazil.',
+      es: 'Un minisumo radiocontrolado que se maneja con un control de PlayStation por Bluetooth. Diseñé la PCB de 4 capas en Altium y escribí el firmware, con control suave y varios modos de manejo. Ganó Robotic People en Cartagena y compitió a nivel internacional en RSM, en Brasil.',
     },
-    tags: ['Custom PCB', 'IR sensors', 'Line sensors', 'Fingertech motors', 'Altium'],
-    cardTags: ['Altium', 'Sensors', 'Motors'],
+    tags: ['ESP32', 'Bluetooth', '4-layer PCB', 'Motor drivers', 'Altium'],
+    cardTags: ['ESP32', 'Bluetooth', 'Altium'],
     meta: [
       { label: { en: 'Role', es: 'Rol' }, value: { en: 'PCB + firmware', es: 'PCB + firmware' } },
-      { label: { en: 'Result', es: 'Resultado' }, value: { en: 'Tournament winner', es: 'Campeón de torneos' }, accent: true },
-      { label: { en: 'Tools', es: 'Herramientas' }, value: 'Altium · C' },
+      { label: { en: 'Result', es: 'Resultado' }, value: { en: 'Robotic People champion', es: 'Campeón Robotic People' }, accent: true },
+      { label: { en: 'Tools', es: 'Herramientas' }, value: 'Altium · ESP32' },
     ],
     challenge: {
-      en: 'Mini-sumo robots must fit in 10 × 10 cm and weigh at most 500 g. Two of them meet in a ring and the one that pushes the other out wins. The robot has to find its opponent in a fraction of a second, push hard, and never leave the ring on its own.',
-      es: 'Un minisumo debe caber en 10 × 10 cm y pesar máximo 500 g. Dos robots se enfrentan en un ring y gana el que saque al otro. El robot tiene que encontrar al rival en una fracción de segundo, empujar con fuerza y nunca salirse solo del ring.',
+      en: 'A mini-sumo must fit in 10 × 10 cm and weigh at most 500 g. Two robots meet in a ring and the one that pushes the other out wins. In the RC category the driver decides the strategy, so the robot has to respond instantly and predictably to every command while it takes the hits.',
+      es: 'Un minisumo debe caber en 10 × 10 cm y pesar máximo 500 g. Dos robots se enfrentan en un ring y gana el que saque al otro. En la categoría RC el piloto decide la estrategia, así que el robot tiene que responder al instante y de forma predecible a cada orden mientras recibe los golpes.',
     },
     approach: {
-      en: 'A single custom board holds the microcontroller, the motor driver and every sensor connection. The firmware runs as a state machine — search, attack, avoid the edge — where the edge sensors always have the last word.',
-      es: 'Una sola tarjeta propia integra el microcontrolador, el driver de motores y todas las conexiones de sensores. El firmware funciona como máquina de estados — buscar, atacar, evitar el borde — y los sensores de borde siempre tienen la última palabra.',
+      en: 'An ESP32 receives the PlayStation controller directly over Bluetooth, with no separate receiver. A 4-layer board integrates the microcontroller, motor drivers and power stage, and the firmware turns the stick input into smooth motor commands with several driving modes.',
+      es: 'Un ESP32 recibe el control de PlayStation directamente por Bluetooth, sin receptor aparte. Una tarjeta de 4 capas integra el microcontrolador, los drivers de motor y la etapa de potencia, y el firmware convierte la entrada del joystick en órdenes suaves para los motores, con varios modos de manejo.',
     },
     decisions: [
       {
-        title: { en: 'Everything on one board', es: 'Todo en una sola tarjeta' },
+        title: { en: '4 layers in 10 cm', es: '4 capas en 10 cm' },
         text: {
-          en: 'Designing my own PCB instead of stacking modules saved space and weight inside the 10 cm footprint and removed loose wiring that fails under impacts.',
-          es: 'Diseñar mi propia PCB en lugar de apilar módulos ahorró espacio y peso dentro de los 10 cm y eliminó cables sueltos que fallan con los golpes.',
+          en: 'Moving to a 4-layer board in Altium let me fit the ESP32, the motor drivers and the power stage on a single compact PCB, with no loose wiring that fails under impacts.',
+          es: 'Pasar a una tarjeta de 4 capas en Altium me permitió integrar el ESP32, los drivers de motor y la potencia en una sola PCB compacta, sin cables sueltos que fallen con los golpes.',
         },
       },
       {
-        title: { en: 'Edge first, always', es: 'Primero el borde, siempre' },
+        title: { en: 'Controller over Bluetooth', es: 'Control por Bluetooth' },
         text: {
-          en: 'Line sensors override every other behaviour: losing by leaving the ring is worse than missing an attack.',
-          es: 'Los sensores de línea anulan cualquier otro comportamiento: perder por salirse del ring es peor que fallar un ataque.',
+          en: 'A standard PlayStation controller paired straight to the ESP32 removes the RC receiver, saving space and weight and giving the driver a familiar controller.',
+          es: 'Un control de PlayStation emparejado directo con el ESP32 elimina el receptor de radio, ahorra espacio y peso y le da al piloto un control conocido.',
         },
       },
       {
-        title: { en: 'Tested in competition', es: 'Probado en competencia' },
+        title: { en: 'Smooth control, several modes', es: 'Control suave y varios modos' },
         text: {
-          en: 'Each tournament fed the next revision of the strategy and the board — the same build-test-iterate loop I use on products today.',
-          es: 'Cada torneo alimentó la siguiente revisión de la estrategia y de la tarjeta: el mismo ciclo de construir, probar y mejorar que uso hoy en productos.',
+          en: 'The firmware smooths the response so the driver keeps precise control while pushing, and switches between driving modes depending on the moment of the fight.',
+          es: 'El firmware suaviza la respuesta para que el piloto mantenga un control preciso al empujar, y cambia entre modos de manejo según el momento del combate.',
         },
       },
     ],
     results: [
-      { value: { en: 'Winner', es: 'Campeón' }, label: 'Robotic People' },
-      { value: { en: 'Winner', es: 'Campeón' }, label: 'Universidad Nacional' },
-      { value: '10 × 10 cm', label: { en: '500 g class', es: 'Categoría 500 g' } },
+      { value: { en: 'Champion', es: 'Campeón' }, label: 'Robotic People · Cartagena' },
+      { value: { en: '2nd round', es: '2.ª ronda' }, label: { en: 'RSM · Brazil (international)', es: 'RSM · Brasil (internacional)' } },
+      { value: { en: '4 layers', es: '4 capas' }, label: { en: 'PCB designed in Altium', es: 'PCB diseñada en Altium' } },
     ],
+    links: { code: false },
     media: {
       cover: { file: 'cover.jpg', label: { en: 'Photo: robot, 3/4 view, dark background', es: 'Foto: robot, vista 3/4, fondo oscuro' } },
       hero: { file: 'pcb-3d.png', label: { en: '3D render of the PCB, top view', es: 'Render 3D de la PCB, vista superior' } },
       gallery: [
         { file: 'pcb-assembled.jpg', label: { en: 'Photo: assembled PCB, top', es: 'Foto: PCB ensamblada, superior' } },
-        { file: 'side.jpg', label: { en: 'Photo: robot, side view', es: 'Foto: robot, vista lateral' } },
+        { file: 'controller.jpg', label: { en: 'Photo: robot with the PlayStation controller', es: 'Foto: robot con el control de PlayStation' } },
         { file: 'schematic.png', label: { en: 'Schematic, main sheet', es: 'Esquemático, hoja principal' } },
         { file: 'podium.jpg', label: { en: 'Photo: podium or trophy', es: 'Foto: podio o trofeo' } },
       ],
@@ -81,11 +86,10 @@ const projects = [
     },
     // Board viewer hotspots: x / y are percentages over the layer images.
     hotspots: [
-      { x: 50, y: 50, title: { en: 'Microcontroller', es: 'Microcontrolador' }, text: { en: 'Reads the opponent and edge sensors and runs the fight state machine: search, attack, avoid edge.', es: 'Lee los sensores de rival y de borde y ejecuta la máquina de estados del combate: buscar, atacar, evitar borde.' } },
-      { x: 75, y: 47, title: { en: 'Motor driver', es: 'Driver de motores' }, text: { en: 'Dual H-bridge for the two Fingertech motors, with wide traces for the current peaks while pushing.', es: 'Doble puente H para los dos motores Fingertech, con pistas anchas para los picos de corriente al empujar.' } },
+      { x: 50, y: 45, title: { en: 'ESP32', es: 'ESP32' }, text: { en: 'Pairs with the PlayStation controller over Bluetooth and runs the control firmware and driving modes.', es: 'Se empareja con el control de PlayStation por Bluetooth y ejecuta el firmware de control y los modos de manejo.' } },
+      { x: 78, y: 50, title: { en: 'Motor drivers', es: 'Drivers de motor' }, text: { en: 'Drive both motors and handle the current peaks while pushing the opponent.', es: 'Manejan los dos motores y soportan los picos de corriente al empujar al rival.' } },
       { x: 20, y: 26, title: { en: 'Power input', es: 'Entrada de potencia' }, text: { en: 'Battery input and regulation for the logic circuitry.', es: 'Entrada de batería y regulación para la lógica.' } },
-      { x: 52, y: 8, title: { en: 'Opponent sensors', es: 'Sensores de rival' }, text: { en: 'Front infrared sensors placed to cover a wide angle and lock on the opponent quickly.', es: 'Sensores infrarrojos frontales ubicados para cubrir un ángulo amplio y fijar al rival rápido.' } },
-      { x: 11, y: 88, title: { en: 'Edge sensors', es: 'Sensores de borde' }, text: { en: 'Line sensors that detect the white border of the ring. In firmware they override every other behaviour.', es: 'Sensores de línea que detectan el borde blanco del ring. En firmware anulan cualquier otro comportamiento.' } },
+      { x: 30, y: 80, title: { en: '4-layer stack-up', es: 'Apilado de 4 capas' }, text: { en: 'The two inner layers free the outer ones for routing, which is what lets everything fit in 10 × 10 cm.', es: 'Las dos capas internas liberan las externas para el ruteo, y eso es lo que permite que todo quepa en 10 × 10 cm.' } },
     ],
   },
 
@@ -164,6 +168,90 @@ const projects = [
       { x: 52, y: 8, title: { en: 'Sensor array', es: 'Regleta de sensores' }, text: { en: '16 reflective sensors that give a fine reading of where the line is.', es: '16 sensores reflectivos que dan una lectura fina de dónde está la línea.' } },
       { x: 75, y: 47, title: { en: 'Motor driver', es: 'Driver de motores' }, text: { en: 'Drives both motors with PWM for independent speed on each wheel.', es: 'Controla ambos motores por PWM para manejar la velocidad de cada rueda.' } },
       { x: 20, y: 26, title: { en: 'Power input', es: 'Entrada de potencia' }, text: { en: 'Battery input and regulation for the logic and the sensors.', es: 'Entrada de batería y regulación para la lógica y los sensores.' } },
+    ],
+  },
+
+  {
+    id: 'venaguia',
+    kind: 'robot',
+    title: { en: 'VenaGuía: guided IV cannulation trainer', es: 'VenaGuía: guía para canalización venosa' },
+    cardTitle: { en: 'VenaGuía · IV cannulation aid', es: 'VenaGuía · canalización venosa' },
+    eyebrow: { en: 'UNDERGRADUATE THESIS · BIOMEDICAL DEVICE · 2024', es: 'PROYECTO DE GRADO · DISPOSITIVO BIOMÉDICO · 2024' },
+    line: {
+      en: 'A device clipped to the syringe shows with LEDs when the insertion angle is right.',
+      es: 'Un dispositivo anclado a la jeringa indica con LEDs cuándo el ángulo de inserción es el correcto.',
+    },
+    summary: {
+      en: 'A system to shorten the learning curve of nursing staff when placing an IV line. A device attached to the syringe shows the insertion angle with an LED indicator, and a second prototype explored finding veins with infrared light. It was a team project; I was in charge of the PCB, the enclosure, the firmware and the tests.',
+      es: 'Un sistema para acortar la curva de aprendizaje del personal de enfermería al canalizar una vena. Un dispositivo anclado a la jeringa indica el ángulo de inserción con LEDs, y un segundo prototipo exploró la detección de venas con luz infrarroja. Fue un proyecto en equipo; tuve a mi cargo la PCB, la carcasa, el firmware y las pruebas.',
+    },
+    tags: ['Custom PCB', 'Firmware', 'LED feedback', 'Infrared', '3D-printed enclosure'],
+    cardTags: ['PCB', 'Firmware', 'Biomedical'],
+    meta: [
+      { label: { en: 'Role', es: 'Rol' }, value: { en: 'PCB · enclosure · firmware · tests', es: 'PCB · carcasa · firmware · pruebas' } },
+      { label: { en: 'Context', es: 'Contexto' }, value: { en: 'Thesis · Universidad Central', es: 'Tesis · Universidad Central' }, accent: true },
+      { label: { en: 'Year', es: 'Año' }, value: '2024' },
+    ],
+    challenge: {
+      en: 'Placing an IV line depends on inserting the needle at the right angle, and nursing students learn it mostly by trial and error on real patients. The goal was objective, immediate feedback while they practice.',
+      es: 'Canalizar una vena depende de insertar la aguja en el ángulo correcto, y los estudiantes de enfermería lo aprenden sobre todo por ensayo y error con pacientes reales. El objetivo era darles una referencia objetiva e inmediata mientras practican.',
+    },
+    approach: {
+      en: 'A small device clips onto the syringe, measures its inclination and lights an LED indicator when the angle is inside the correct range. A second prototype tested infrared light to make veins visible.',
+      es: 'Un dispositivo pequeño se ancla a la jeringa, mide su inclinación y enciende una indicación LED cuando el ángulo está dentro del rango correcto. Un segundo prototipo probó la luz infrarroja para hacer visibles las venas.',
+    },
+    decisions: [
+      {
+        title: { en: 'Feedback without looking away', es: 'Referencia sin apartar la vista' },
+        text: {
+          en: 'The LED indicator sits on the syringe itself, so the user confirms the angle without taking their eyes off the insertion point.',
+          es: 'La indicación LED va en la misma jeringa, así que el usuario confirma el ángulo sin quitar la vista del punto de inserción.',
+        },
+      },
+      {
+        title: { en: 'Small enough to hold', es: 'Lo bastante pequeño para sostenerlo' },
+        text: {
+          en: 'I designed the PCB and the enclosure together so the device stays light and does not change how the syringe is held.',
+          es: 'Diseñé la PCB y la carcasa en conjunto para que el dispositivo fuera liviano y no cambiara la forma de sostener la jeringa.',
+        },
+      },
+      {
+        title: { en: 'Honest about the IR prototype', es: 'Lo que enseñó el prototipo infrarrojo' },
+        text: {
+          en: 'Infrared vein detection did not reach the expected performance. It stayed as an exploratory prototype and a clear line for future work.',
+          es: 'La detección de venas por infrarrojo no alcanzó el desempeño esperado. Quedó como prototipo exploratorio y como una línea clara de trabajo futuro.',
+        },
+      },
+    ],
+    results: [
+      { value: '2024', label: { en: 'thesis defended', es: 'proyecto sustentado' } },
+      { value: { en: 'Published', es: 'Publicado' }, label: { en: 'in the university newspaper', es: 'en el periódico de la universidad' } },
+      { value: { en: 'Lead', es: 'A mi cargo' }, label: { en: 'PCB, enclosure, firmware, tests', es: 'PCB, carcasa, firmware, pruebas' } },
+    ],
+    links: {
+      code: false,
+      // Paste the URL of the university newspaper article here (the button stays hidden while it is empty)
+      press: '',
+    },
+    media: {
+      cover: { file: 'cover.jpg', label: { en: 'Photo: device attached to the syringe', es: 'Foto: dispositivo anclado a la jeringa' } },
+      hero: { file: 'pcb-3d.png', label: { en: '3D render of the PCB, top view', es: 'Render 3D de la PCB, vista superior' } },
+      feature: { file: 'prototype.jpg', label: { en: 'Photo: full prototype, both devices', es: 'Foto: prototipo completo, ambos dispositivos' } },
+      gallery: [
+        { file: 'pcb-assembled.jpg', label: { en: 'Photo: assembled PCB', es: 'Foto: PCB ensamblada' } },
+        { file: 'led-indicator.jpg', label: { en: 'Photo: LED angle indicator on', es: 'Foto: indicación LED de ángulo encendida' } },
+        { file: 'enclosure.jpg', label: { en: 'Photo or render: enclosure', es: 'Foto o render: carcasa' } },
+        { file: 'ir-prototype.jpg', label: { en: 'Photo: infrared vein prototype', es: 'Foto: prototipo infrarrojo de venas' } },
+      ],
+      youtube: '',
+      layers: { top: 'layer-top.png', bottom: 'layer-bottom.png', silk: 'layer-silk.png' },
+      schematicPdf: 'schematic.pdf',
+    },
+    hotspots: [
+      { x: 50, y: 45, title: { en: 'Microcontroller', es: 'Microcontrolador' }, text: { en: 'Reads the inclination and decides when the angle is inside the correct range.', es: 'Lee la inclinación y decide cuándo el ángulo está dentro del rango correcto.' } },
+      { x: 75, y: 30, title: { en: 'Angle sensing', es: 'Medición de ángulo' }, text: { en: 'Measures the syringe inclination during the insertion.', es: 'Mide la inclinación de la jeringa durante la inserción.' } },
+      { x: 25, y: 70, title: { en: 'LED indicator', es: 'Indicación LED' }, text: { en: 'Tells the user, at a glance, whether the angle is correct.', es: 'Le dice al usuario, de un vistazo, si el ángulo es correcto.' } },
+      { x: 20, y: 26, title: { en: 'Power', es: 'Alimentación' }, text: { en: 'Battery input and regulation for a handheld device.', es: 'Entrada de batería y regulación para un equipo de mano.' } },
     ],
   },
 

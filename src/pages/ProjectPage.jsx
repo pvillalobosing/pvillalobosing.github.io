@@ -112,8 +112,10 @@ function RobotPage({ p, index }) {
           <Eyebrow>{t(ui.gallery)}</Eyebrow>
         </Reveal>
         <div className="gallery">
-          <Reveal className="video">
-            {m.youtube ? (
+          <Reveal className={`video${!m.youtube && m.feature ? ' video--photo' : ''}`}>
+            {!m.youtube && m.feature ? (
+              <Media src={mediaUrl(p.id, m.feature.file)} label={m.feature.label} ratio="auto" className="media--fill" />
+            ) : m.youtube ? (
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${m.youtube}?rel=0`}
                 title={t(p.title)}
@@ -152,9 +154,16 @@ function RobotPage({ p, index }) {
       <section className="container section--tight">
         <Reveal className="project-foot">
           <div className="project-foot__links">
-            <a className="btn btn--ghost" href={site.github} target="_blank" rel="noreferrer">
-              {t(ui.codeOnGithub)}
-            </a>
+            {p.links?.press && (
+              <a className="btn btn--ghost" href={p.links.press} target="_blank" rel="noreferrer">
+                {t(ui.pressArticle)}
+              </a>
+            )}
+            {p.links?.code !== false && (
+              <a className="btn btn--ghost" href={site.github} target="_blank" rel="noreferrer">
+                {t(ui.codeOnGithub)}
+              </a>
+            )}
             <a className="btn btn--quiet" href={mediaUrl(p.id, m.schematicPdf)} target="_blank" rel="noreferrer">
               {t(ui.schematicPdf)}
             </a>

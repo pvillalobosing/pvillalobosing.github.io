@@ -80,6 +80,7 @@ export const ui = {
   exploreBoard: { en: 'Explore the board', es: 'Explorar la tarjeta' },
   schematicPdf: { en: 'Schematic (PDF)', es: 'Esquemático (PDF)' },
   codeOnGithub: { en: 'More on GitHub', es: 'Más en GitHub' },
+  pressArticle: { en: 'Read the article', es: 'Leer la publicación' },
   next: { en: 'Next', es: 'Siguiente' },
   architecture: { en: 'SYSTEM ARCHITECTURE', es: 'ARQUITECTURA DEL SISTEMA' },
   diagramNote: {
