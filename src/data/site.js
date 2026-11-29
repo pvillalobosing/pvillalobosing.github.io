@@ -7,7 +7,7 @@ const site = {
   email: 'pvillalobos.ing@gmail.com',
   github: 'https://github.com/pvillalobosing',
   // Paste your real LinkedIn URL here (the link stays hidden while it is empty)
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/pedro-fernando-villalobos-bermudez-a533b62b1',
   cv: {
     en: 'CV_Pedro_Villalobos_EN.pdf',
     es: 'CV_Pedro_Villalobos_ES.pdf',
