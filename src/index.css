@@ -1282,6 +1282,24 @@ button {
   min-height: 100%;
   aspect-ratio: 16 / 9;
 }
+.video__file {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #050707;
+}
+.gallery__wide {
+  grid-column: 1 / -1;
+}
+.media--tall {
+  aspect-ratio: 16 / 9;
+}
+.board.board--image {
+  width: auto;
+  height: min(72vh, 720px);
+  max-width: 100%;
+}
 .video--photo {
   aspect-ratio: auto;
   min-width: 0;

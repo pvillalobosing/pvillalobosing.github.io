@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../lib/i18n'
 
 // Image that falls back to a labeled placeholder while the file is missing.
-export function Media({ src, label, ratio = '16 / 9', className = '', fit = 'cover', eager = false }) {
+export function Media({ src, label, ratio = '16 / 9', className = '', fit = 'cover', pos = 'center', eager = false }) {
   const { t } = useLang()
   const [failedSrc, setFailedSrc] = useState(null)
   const failed = !src || failedSrc === src
@@ -25,7 +25,7 @@ export function Media({ src, label, ratio = '16 / 9', className = '', fit = 'cov
         src={src}
         alt={t(label)}
         loading={eager ? 'eager' : 'lazy'}
-        style={{ objectFit: fit }}
+        style={{ objectFit: fit, objectPosition: pos }}
         onError={() => setFailedSrc(src)}
       />
     </div>

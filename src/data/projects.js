@@ -45,15 +45,15 @@ const projects = [
       {
         title: { en: '4 layers in 10 cm', es: '4 capas en 10 cm' },
         text: {
-          en: 'Moving to a 4-layer board in Altium let me fit the ESP32, the motor drivers and the power stage on a single compact PCB, with no loose wiring that fails under impacts.',
-          es: 'Pasar a una tarjeta de 4 capas en Altium me permitió integrar el ESP32, los drivers de motor y la potencia en una sola PCB compacta, sin cables sueltos que fallen con los golpes.',
+          en: 'A 4-layer board in Altium let me fit the ESP32, the regulation and the motor outputs on a single PCB narrower than the robot, with no loose wiring that fails under impacts.',
+          es: 'Una tarjeta de 4 capas en Altium me permitió integrar el ESP32, la regulación y las salidas a motores en una sola PCB más angosta que el robot, sin cables sueltos que fallen con los golpes.',
         },
       },
       {
         title: { en: 'Controller over Bluetooth', es: 'Control por Bluetooth' },
         text: {
-          en: 'A standard PlayStation controller paired straight to the ESP32 removes the RC receiver, saving space and weight and giving the driver a familiar controller.',
-          es: 'Un control de PlayStation emparejado directo con el ESP32 elimina el receptor de radio, ahorra espacio y peso y le da al piloto un control conocido.',
+          en: 'A standard PlayStation controller paired straight to the ESP32 means no separate radio receiver is needed, saving space and weight and giving the driver a familiar controller.',
+          es: 'Un control de PlayStation emparejado directo con el ESP32 evita depender de un receptor de radio aparte, ahorra espacio y peso y le da al piloto un control conocido.',
         },
       },
       {
@@ -71,25 +71,33 @@ const projects = [
     ],
     links: { code: false },
     media: {
-      cover: { file: 'cover.jpg', label: { en: 'Photo: robot, 3/4 view, dark background', es: 'Foto: robot, vista 3/4, fondo oscuro' } },
-      hero: { file: 'pcb-3d.png', label: { en: '3D render of the PCB, top view', es: 'Render 3D de la PCB, vista superior' } },
+      cover: { file: 'cover.jpg', pos: '50% 48%', label: { en: 'The RC mini-sumo with its aluminium wedge', es: 'El minisumo RC con su cuchilla de aluminio' } },
+      hero: { file: 'pcb-3d-clean.png', label: { en: '3D render of the PCB in Altium', es: 'Render 3D de la PCB en Altium' } },
       gallery: [
-        { file: 'pcb-assembled.jpg', label: { en: 'Photo: assembled PCB, top', es: 'Foto: PCB ensamblada, superior' } },
-        { file: 'controller.jpg', label: { en: 'Photo: robot with the PlayStation controller', es: 'Foto: robot con el control de PlayStation' } },
-        { file: 'schematic.png', label: { en: 'Schematic, main sheet', es: 'Esquemático, hoja principal' } },
-        { file: 'podium.jpg', label: { en: 'Photo: podium or trophy', es: 'Foto: podio o trofeo' } },
+        { file: 'pcb-assembled.jpg', pos: '50% 38%', label: { en: 'Assembled board with the ESP32', es: 'Tarjeta ensamblada con el ESP32' } },
+        { file: 'podium.jpg', pos: '50% 43%', label: { en: 'Champions at Robotic People, Cartagena', es: 'Campeones en Robotic People, Cartagena' } },
+        { file: 'schematic-clean.png', wide: true, fit: 'contain', label: { en: 'Schematic: ESP32, regulation, reset and programming', es: 'Esquemático: ESP32, regulación, reset y programación' } },
       ],
       youtube: '',
+      video: { file: 'combat-web.mp4', poster: 'combat-poster.jpg', label: { en: 'Video: RC mini-sumo match', es: 'Video: combate de minisumo RC' } },
       videoLabel: { en: 'Video: a full match, 15–30 s', es: 'Video: un combate completo, 15–30 s' },
-      layers: { top: 'layer-top.png', bottom: 'layer-bottom.png', silk: 'layer-silk.png' },
-      schematicPdf: 'schematic.pdf',
+      // Altium screenshots of each copper layer, shown one at a time.
+      boardRatio: '376 / 780',
+      layers: [
+        { file: 'layer-top.png', chip: 'Top', color: '#E0443A', label: { en: 'Top layer', es: 'Capa superior' } },
+        { file: 'layer-2.png', chip: 'L2', color: '#B8892E', label: { en: 'Inner layer 2', es: 'Capa interna 2' } },
+        { file: 'layer-3.png', chip: 'L3', color: '#5FD3F0', label: { en: 'Inner layer 3', es: 'Capa interna 3' } },
+        { file: 'layer-bottom.png', chip: 'Bottom', color: '#3D5BF0', label: { en: 'Bottom layer', es: 'Capa inferior' } },
+      ],
+      schematicPdf: '',
     },
     // Board viewer hotspots: x / y are percentages over the layer images.
     hotspots: [
-      { x: 50, y: 45, title: { en: 'ESP32', es: 'ESP32' }, text: { en: 'Pairs with the PlayStation controller over Bluetooth and runs the control firmware and driving modes.', es: 'Se empareja con el control de PlayStation por Bluetooth y ejecuta el firmware de control y los modos de manejo.' } },
-      { x: 78, y: 50, title: { en: 'Motor drivers', es: 'Drivers de motor' }, text: { en: 'Drive both motors and handle the current peaks while pushing the opponent.', es: 'Manejan los dos motores y soportan los picos de corriente al empujar al rival.' } },
-      { x: 20, y: 26, title: { en: 'Power input', es: 'Entrada de potencia' }, text: { en: 'Battery input and regulation for the logic circuitry.', es: 'Entrada de batería y regulación para la lógica.' } },
-      { x: 30, y: 80, title: { en: '4-layer stack-up', es: 'Apilado de 4 capas' }, text: { en: 'The two inner layers free the outer ones for routing, which is what lets everything fit in 10 × 10 cm.', es: 'Las dos capas internas liberan las externas para el ruteo, y eso es lo que permite que todo quepa en 10 × 10 cm.' } },
+      { x: 50, y: 42, title: { en: 'ESP32-WROOM-32', es: 'ESP32-WROOM-32' }, text: { en: 'Pairs with the PlayStation controller over Bluetooth and runs the control firmware and the driving modes.', es: 'Se empareja con el control de PlayStation por Bluetooth y ejecuta el firmware de control y los modos de manejo.' } },
+      { x: 50, y: 10, title: { en: 'Antenna keep-out', es: 'Zona libre bajo la antena' }, text: { en: 'No copper on any of the four layers under the ESP32 antenna, so the Bluetooth link keeps its range inside the robot.', es: 'Ninguna de las cuatro capas lleva cobre bajo la antena del ESP32, para que el enlace Bluetooth no pierda alcance dentro del robot.' } },
+      { x: 15, y: 77, title: { en: 'Motor outputs', es: 'Salidas a motores' }, text: { en: 'Pads M1A/M1B and M2A/M2B for the two drive motors.', es: 'Pads M1A/M1B y M2A/M2B para los dos motores de tracción.' } },
+      { x: 15, y: 90, title: { en: 'Battery input', es: 'Entrada de batería' }, text: { en: 'VBAT and GND pads. From here the board regulates 5 V and 3.3 V for the logic.', es: 'Pads de VBAT y GND. Desde aquí la tarjeta regula 5 V y 3,3 V para la lógica.' } },
+      { x: 75, y: 55, title: { en: '4-layer stack-up', es: 'Apilado de 4 capas' }, text: { en: 'Switch between the layers on the left: the two inner layers carry copper planes, which frees the outer layers for routing in a very small board.', es: 'Cambia de capa a la izquierda: las dos capas internas llevan planos de cobre, lo que libera las externas para el ruteo en una tarjeta muy pequeña.' } },
     ],
   },
 

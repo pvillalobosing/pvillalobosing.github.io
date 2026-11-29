@@ -104,6 +104,10 @@ export const ui = {
     en: 'Each layer is an image exported from the PCB tool, stacked in the same position.',
     es: 'Cada capa es una imagen exportada de la herramienta de PCB, apilada en la misma posición.',
   },
+  layersNoteSingle: {
+    en: 'Each view is a layer exported from Altium. Pick one to compare how the copper is used on each level of the stack-up.',
+    es: 'Cada vista es una capa exportada de Altium. Elige una para comparar cómo se usa el cobre en cada nivel del apilado.',
+  },
   previewBoard: { en: 'Illustrative board · real layers coming soon', es: 'Tarjeta ilustrativa · pronto las capas reales' },
   part: { en: 'PART', es: 'PARTE' },
   of: { en: 'OF', es: 'DE' },

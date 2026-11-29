@@ -66,7 +66,10 @@ export default function BoardPage({ id }) {
   const { t } = useLang()
   const p = projects.find((x) => x.id === id && x.kind === 'robot')
   const [show, setShow] = useState({ top: true, bottom: false, silk: true })
+  const [active, setActive] = useState(0)
   const [sel, setSel] = useState(0)
+  // Real exported layers (opaque screenshots) are shown one at a time.
+  const list = p && Array.isArray(p.media.layers) ? p.media.layers : null
   const [missing, setMissing] = useState(false)
 
   useEffect(() => {
@@ -74,7 +77,7 @@ export default function BoardPage({ id }) {
     const img = new Image()
     img.onload = () => setMissing(false)
     img.onerror = () => setMissing(true)
-    img.src = mediaUrl(p.id, p.media.layers.top)
+    img.src = mediaUrl(p.id, Array.isArray(p.media.layers) ? p.media.layers[0].file : p.media.layers.top)
   }, [p])
 
   if (!p) {
@@ -111,7 +114,24 @@ export default function BoardPage({ id }) {
       <div className="board-page__body">
         <aside className="board-page__layers">
           <div className="eyebrow eyebrow--muted">{t(ui.layers)}</div>
-          {LAYERS.map((l) => {
+          {list && !missing
+            ? list.map((l, i) => {
+                const on = i === active
+                return (
+                  <button
+                    key={l.file}
+                    type="button"
+                    className={`layer-btn ${on ? 'is-on' : ''}`}
+                    aria-pressed={on}
+                    onClick={() => setActive(i)}
+                  >
+                    <span className="layer-btn__swatch" style={{ background: l.color, opacity: on ? 1 : 0.3 }} />
+                    <span className="layer-btn__name">{t(l.label)}</span>
+                    <span className="mono small">{on ? 'ON' : ''}</span>
+                  </button>
+                )
+              })
+            : LAYERS.map((l) => {
             const on = show[l.key]
             return (
               <button
@@ -127,13 +147,26 @@ export default function BoardPage({ id }) {
               </button>
             )
           })}
-          <p className="muted small board-page__note">{t(ui.layersNote)}</p>
+          <p className="muted small board-page__note">{t(list && !missing ? ui.layersNoteSingle : ui.layersNote)}</p>
         </aside>
 
         <main className="board-page__stage">
-          <div className="board">
+          <div
+            className={`board${list && !missing ? ' board--image' : ''}`}
+            style={list && !missing ? { aspectRatio: p.media.boardRatio } : undefined}
+          >
             {missing ? (
               <IllustrativeBoard show={show} />
+            ) : list ? (
+              list.map((l, i) => (
+                <img
+                  key={l.file}
+                  className="board__layer"
+                  src={mediaUrl(p.id, l.file)}
+                  alt={t(l.label)}
+                  style={{ opacity: i === active ? 1 : 0 }}
+                />
+              ))
             ) : (
               LAYERS.map((l) => (
                 <img

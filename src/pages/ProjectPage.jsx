@@ -64,11 +64,11 @@ function RobotPage({ p, index }) {
       <section className="container">
         <Reveal>
           <a className="board-hero" href={href.board(p.id)}>
-            <Media src={mediaUrl(p.id, m.hero.file)} label={m.hero.label} ratio="16 / 9" fit="contain" eager />
+            <Media src={mediaUrl(p.id, m.hero.file)} label={m.hero.label} ratio="16 / 9" fit="contain" eager className={m.hero.tall ? 'media--tall' : ''} />
             <span className="board-hero__chips">
-              <span>Top</span>
-              <span>Bottom</span>
-              <span>Silk</span>
+              {(Array.isArray(m.layers) ? m.layers.map((l) => l.chip) : ['Top', 'Bottom', 'Silk']).map((c) => (
+                <span key={c}>{c}</span>
+              ))}
             </span>
             <span className="btn btn--primary board-hero__btn">
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -112,8 +112,21 @@ function RobotPage({ p, index }) {
           <Eyebrow>{t(ui.gallery)}</Eyebrow>
         </Reveal>
         <div className="gallery">
-          <Reveal className={`video${!m.youtube && m.feature ? ' video--photo' : ''}`}>
-            {!m.youtube && m.feature ? (
+          <Reveal className={`video${!m.youtube && (m.feature || m.video) ? ' video--photo' : ''}`}>
+            {!m.youtube && m.video ? (
+              <video
+                className="video__file"
+                src={mediaUrl(p.id, m.video.file)}
+                poster={m.video.poster ? mediaUrl(p.id, m.video.poster) : undefined}
+                muted
+                loop
+                playsInline
+                autoPlay
+                controls
+                preload="metadata"
+                aria-label={t(m.video.label)}
+              />
+            ) : !m.youtube && m.feature ? (
               <Media src={mediaUrl(p.id, m.feature.file)} label={m.feature.label} ratio="auto" className="media--fill" />
             ) : m.youtube ? (
               <iframe
@@ -135,8 +148,8 @@ function RobotPage({ p, index }) {
           </Reveal>
           <div className="gallery__grid">
             {m.gallery.map((g, i) => (
-              <Reveal key={g.file} delay={i * 60}>
-                <Media src={mediaUrl(p.id, g.file)} label={g.label} ratio="4 / 3" />
+              <Reveal key={g.file} delay={i * 60} className={g.wide ? 'gallery__wide' : ''}>
+                <Media src={mediaUrl(p.id, g.file)} label={g.label} ratio={g.wide ? '16 / 9' : '4 / 3'} fit={g.fit} pos={g.pos} />
               </Reveal>
             ))}
           </div>
@@ -164,9 +177,11 @@ function RobotPage({ p, index }) {
                 {t(ui.codeOnGithub)}
               </a>
             )}
-            <a className="btn btn--quiet" href={mediaUrl(p.id, m.schematicPdf)} target="_blank" rel="noreferrer">
-              {t(ui.schematicPdf)}
-            </a>
+            {m.schematicPdf && (
+              <a className="btn btn--quiet" href={mediaUrl(p.id, m.schematicPdf)} target="_blank" rel="noreferrer">
+                {t(ui.schematicPdf)}
+              </a>
+            )}
           </div>
           <NextProject index={index} />
         </Reveal>

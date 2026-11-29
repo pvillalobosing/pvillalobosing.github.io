@@ -72,14 +72,16 @@ export default function Home({ section }) {
           <Reveal className="about__media">
             <Media
               src={mediaUrl('profile', 'portrait.jpg')}
-              label={{ en: 'Photo: portrait, neutral background', es: 'Foto: retrato, fondo neutro' }}
+              label={{ en: 'Pedro Villalobos', es: 'Pedro Villalobos' }}
               ratio="4 / 5"
+              pos="48% 50%"
             />
             <Media
               className="about__bench"
               src={mediaUrl('profile', 'bench.jpg')}
-              label={{ en: 'Photo: you at the workbench', es: 'Foto: tú en el banco de trabajo' }}
+              label={{ en: 'At a robotics competition with the CRAUC team', es: 'En una competencia de robótica con el equipo CRAUC' }}
               ratio="4 / 3"
+              pos="50% 45%"
             />
           </Reveal>
           <div className="about__copy">

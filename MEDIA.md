@@ -5,7 +5,15 @@ Para reemplazarlo solo copia el archivo **con el nombre exacto** en la carpeta i
 
 Recomendaciones: fotos horizontales de mínimo 1600 px de ancho, JPG o WebP de menos de 400 KB, mismo fondo oscuro en todas.
 
-## `public/media/minisumo-rc/` y `public/media/line-follower/`
+## `public/media/minisumo-rc/` ✅ listo
+
+Ya están todas las fotos, el video y las 4 capas. Archivos que generé a partir de los tuyos (los originales quedaron intactos):
+`pcb-3d-clean.png` (render sin fondo), `schematic-clean.png` (sin la barra de Altium), `combat-web.mp4` (video recortado y comprimido, 1 MB) y `combat-poster.jpg`.
+Falta solo `schematic.pdf`, si quieres mostrar el botón del esquemático (luego pon `schematicPdf: 'schematic.pdf'` en `src/data/projects.js`).
+
+**Encuadre de fotos:** cada foto tiene un campo `pos` (por ejemplo `'50% 40%'`) en `src/data/projects.js`. Si una foto queda mal recortada, sube o baja el segundo número.
+
+## `public/media/line-follower/`
 
 | Archivo | Qué es | Dónde aparece |
 |---|---|---|

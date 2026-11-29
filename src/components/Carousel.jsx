@@ -100,7 +100,7 @@ export default function Carousel() {
             >
               <div className="card__visual">
                 {p.kind === 'robot' ? (
-                  <Media src={mediaUrl(p.id, p.media.cover.file)} label={p.media.cover.label} ratio="16 / 11" eager={i < 2} />
+                  <Media src={mediaUrl(p.id, p.media.cover.file)} label={p.media.cover.label} pos={p.media.cover.pos} ratio="16 / 11" eager={i < 2} />
                 ) : (
                   <CaseThumb project={p} />
                 )}
