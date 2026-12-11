@@ -72,6 +72,11 @@ export default function BoardPage({ id }) {
   const list = p && Array.isArray(p.media.layers) ? p.media.layers : null
   const [missing, setMissing] = useState(false)
 
+  // Projects without PCB files have no explorer: go back to the project page.
+  useEffect(() => {
+    if (p && p.media.board === false) window.location.replace(href.project(p.id))
+  }, [p])
+
   useEffect(() => {
     if (!p) return
     const img = new Image()

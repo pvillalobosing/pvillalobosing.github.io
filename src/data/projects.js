@@ -155,7 +155,7 @@ const projects = [
     results: [
       { value: '16', label: { en: 'line sensors', es: 'sensores de línea' } },
       { value: { en: 'National', es: 'Nacional' }, label: { en: 'tournaments', es: 'torneos' } },
-      { value: { en: 'International', es: 'Internacional' }, label: { en: 'competition in Brazil', es: 'competencia en Brasil' } },
+      { value: { en: 'Own PCB', es: 'PCB propia' }, label: { en: 'sensor array included', es: 'con la regleta integrada' } },
     ],
     media: {
       cover: { file: 'robot-web.jpg', pos: '50% 56%', label: { en: 'The line follower with its 16-sensor array', es: 'El velocista con su regleta de 16 sensores' } },
@@ -180,16 +180,16 @@ const projects = [
   {
     id: 'venaguia',
     kind: 'robot',
-    title: { en: 'VenaGuía: guided IV cannulation trainer', es: 'VenaGuía: guía para canalización venosa' },
-    cardTitle: { en: 'VenaGuía · IV cannulation aid', es: 'VenaGuía · canalización venosa' },
+    title: { en: 'Guided IV cannulation', es: 'Canalización guiada' },
+    cardTitle: { en: 'Guided IV cannulation', es: 'Canalización guiada' },
     eyebrow: { en: 'UNDERGRADUATE THESIS · BIOMEDICAL DEVICE · 2024', es: 'PROYECTO DE GRADO · DISPOSITIVO BIOMÉDICO · 2024' },
     line: {
-      en: 'A device clipped to the syringe shows with LEDs when the insertion angle is right.',
-      es: 'Un dispositivo anclado a la jeringa indica con LEDs cuándo el ángulo de inserción es el correcto.',
+      en: 'Thesis: an infrared vein finder and a syringe clip that shows the insertion angle with LEDs.',
+      es: 'Tesis: un detector de venas por infrarrojo y una guía en la jeringa que indica el ángulo con LEDs.',
     },
     summary: {
-      en: 'A system to shorten the learning curve of nursing staff when placing an IV line. A device attached to the syringe shows the insertion angle with an LED indicator, and a second prototype explored finding veins with infrared light. It was a team project; I was in charge of the PCB, the enclosure, the firmware and the tests.',
-      es: 'Un sistema para acortar la curva de aprendizaje del personal de enfermería al canalizar una vena. Un dispositivo anclado a la jeringa indica el ángulo de inserción con LEDs, y un segundo prototipo exploró la detección de venas con luz infrarroja. Fue un proyecto en equipo; tuve a mi cargo la PCB, la carcasa, el firmware y las pruebas.',
+      en: 'A system to shorten the learning curve of nursing students when placing an IV line, designed with Design Thinking and feedback from nurses and doctors. A pencil-shaped device finds the vein with infrared light, and a clip on the syringe shows the insertion angle with LEDs. A three-student team project at Universidad Central; I was in charge of the PCB, the enclosure, the firmware and the tests.',
+      es: 'Un sistema para acortar la curva de aprendizaje de los estudiantes de enfermería al canalizar una vena, diseñado con Design Thinking y con retroalimentación de enfermeros y médicos. Un dispositivo en forma de lápiz ubica la vena con luz infrarroja, y una guía anclada a la jeringa indica el ángulo de inserción con LEDs. Fue un proyecto de tres estudiantes en la Universidad Central; tuve a mi cargo la PCB, la carcasa, el firmware y las pruebas.',
     },
     tags: ['STM32F103', 'MPU-6050', 'I²C', 'Altium', '3D-printed enclosure'],
     cardTags: ['STM32', 'IMU', 'Biomedical'],
@@ -231,18 +231,17 @@ const projects = [
     ],
     results: [
       { value: '2024', label: { en: 'thesis defended', es: 'proyecto sustentado' } },
-      { value: { en: 'Published', es: 'Publicado' }, label: { en: 'in the university newspaper', es: 'en el periódico de la universidad' } },
+      { value: { en: 'Published', es: 'Publicado' }, label: { en: 'Noticentral · Aug 2024', es: 'Noticentral · ago. 2024' } },
       { value: { en: 'Lead', es: 'A mi cargo' }, label: { en: 'PCB, enclosure, firmware, tests', es: 'PCB, carcasa, firmware, pruebas' } },
     ],
     links: {
       code: false,
-      // Paste the URL of the university newspaper article here (the button stays hidden while it is empty)
-      press: '',
+      press: 'https://www.ucentral.edu.co/noticentral/unicentralistas-crean-dispositivo-para-canalizacion-intravenosa',
     },
     media: {
-      cover: { file: 'prototype.webp', pos: '70% 60%', label: { en: 'The two devices of the prototype', es: 'Los dos dispositivos del prototipo' } },
+      cover: { file: 'prototype.webp', pos: '70% 60%', label: { en: 'Pencil-shaped infrared vein finder (left) and the angle guide on the syringe (right)', es: 'Detector infrarrojo en forma de lápiz (izq.) y la guía de ángulo en la jeringa (der.)' } },
       hero: { file: 'pcb-3d-clean.png', label: { en: '3D render of the PCB in Altium', es: 'Render 3D de la PCB en Altium' } },
-      feature: { file: 'prototype.webp', label: { en: 'The two devices of the prototype', es: 'Los dos dispositivos del prototipo' } },
+      feature: { file: 'prototype.webp', label: { en: 'Pencil-shaped infrared vein finder (left) and the angle guide on the syringe (right)', es: 'Detector infrarrojo en forma de lápiz (izq.) y la guía de ángulo en la jeringa (der.)' } },
       gallery: [
         { file: 'enclosure.png', wide: true, fit: 'contain', label: { en: 'Enclosure render: the board clips onto the syringe', es: 'Render de la carcasa: la tarjeta se ancla a la jeringa' } },
         { file: 'schematic.png', wide: true, fit: 'contain', label: { en: 'Schematic: STM32, MPU-6050, LEDs, regulation and ST-Link', es: 'Esquemático: STM32, MPU-6050, LEDs, regulación y ST-Link' } },
