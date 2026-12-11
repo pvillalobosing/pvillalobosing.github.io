@@ -158,18 +158,16 @@ const projects = [
       { value: { en: 'International', es: 'Internacional' }, label: { en: 'competition in Brazil', es: 'competencia en Brasil' } },
     ],
     media: {
-      cover: { file: 'cover.jpg', label: { en: 'Photo: robot on the track, top view', es: 'Foto: robot en la pista, vista superior' } },
-      hero: { file: 'pcb-3d.png', label: { en: '3D render of the PCB, top view', es: 'Render 3D de la PCB, vista superior' } },
-      gallery: [
-        { file: 'pcb-assembled.jpg', label: { en: 'Photo: assembled PCB, top', es: 'Foto: PCB ensamblada, superior' } },
-        { file: 'sensor-array.jpg', label: { en: 'Photo: 16-sensor array, close-up', es: 'Foto: regleta de 16 sensores, detalle' } },
-        { file: 'schematic.png', label: { en: 'Schematic, main sheet', es: 'Esquemático, hoja principal' } },
-        { file: 'podium.jpg', label: { en: 'Photo: podium or trophy', es: 'Foto: podio o trofeo' } },
-      ],
+      cover: { file: 'robot-web.jpg', pos: '50% 56%', label: { en: 'The line follower with its 16-sensor array', es: 'El velocista con su regleta de 16 sensores' } },
+      hero: { file: 'robot-web.jpg', label: { en: 'The assembled line follower', es: 'El velocista ensamblado' } },
+      // No PCB files for this robot yet: the photo replaces the board explorer.
+      board: false,
+      gallery: [],
       youtube: '',
-      videoLabel: { en: 'Video: a full lap, 15–30 s', es: 'Video: una vuelta completa, 15–30 s' },
+      video: { file: 'race-web.mp4', poster: 'race-poster.jpg', label: { en: 'Video: the robot racing on the track', es: 'Video: el robot compitiendo en la pista' } },
+      videoLabel: { en: 'Video: one lap on the track', es: 'Video: una vuelta a la pista' },
       layers: { top: 'layer-top.png', bottom: 'layer-bottom.png', silk: 'layer-silk.png' },
-      schematicPdf: 'schematic.pdf',
+      schematicPdf: '',
     },
     hotspots: [
       { x: 50, y: 50, title: { en: 'Microcontroller', es: 'Microcontrolador' }, text: { en: 'Reads the sensor array and computes the steering correction for each motor.', es: 'Lee la regleta y calcula la corrección de dirección para cada motor.' } },
@@ -193,8 +191,8 @@ const projects = [
       en: 'A system to shorten the learning curve of nursing staff when placing an IV line. A device attached to the syringe shows the insertion angle with an LED indicator, and a second prototype explored finding veins with infrared light. It was a team project; I was in charge of the PCB, the enclosure, the firmware and the tests.',
       es: 'Un sistema para acortar la curva de aprendizaje del personal de enfermería al canalizar una vena. Un dispositivo anclado a la jeringa indica el ángulo de inserción con LEDs, y un segundo prototipo exploró la detección de venas con luz infrarroja. Fue un proyecto en equipo; tuve a mi cargo la PCB, la carcasa, el firmware y las pruebas.',
     },
-    tags: ['Custom PCB', 'Firmware', 'LED feedback', 'Infrared', '3D-printed enclosure'],
-    cardTags: ['PCB', 'Firmware', 'Biomedical'],
+    tags: ['STM32F103', 'MPU-6050', 'I²C', 'Altium', '3D-printed enclosure'],
+    cardTags: ['STM32', 'IMU', 'Biomedical'],
     meta: [
       { label: { en: 'Role', es: 'Rol' }, value: { en: 'PCB · enclosure · firmware · tests', es: 'PCB · carcasa · firmware · pruebas' } },
       { label: { en: 'Context', es: 'Contexto' }, value: { en: 'Thesis · Universidad Central', es: 'Tesis · Universidad Central' }, accent: true },
@@ -205,8 +203,8 @@ const projects = [
       es: 'Canalizar una vena depende de insertar la aguja en el ángulo correcto, y los estudiantes de enfermería lo aprenden sobre todo por ensayo y error con pacientes reales. El objetivo era darles una referencia objetiva e inmediata mientras practican.',
     },
     approach: {
-      en: 'A small device clips onto the syringe, measures its inclination and lights an LED indicator when the angle is inside the correct range. A second prototype tested infrared light to make veins visible.',
-      es: 'Un dispositivo pequeño se ancla a la jeringa, mide su inclinación y enciende una indicación LED cuando el ángulo está dentro del rango correcto. Un segundo prototipo probó la luz infrarroja para hacer visibles las venas.',
+      en: 'A small device clips onto the syringe. An STM32F103 reads the inclination from an MPU-6050 over I²C and drives five LEDs (red, yellow, green, yellow, red) that show how close the needle is to the correct angle. A second prototype tested infrared light to make veins visible.',
+      es: 'Un dispositivo pequeño se ancla a la jeringa. Un STM32F103 lee la inclinación de un MPU-6050 por I²C y maneja cinco LEDs (rojo, amarillo, verde, amarillo, rojo) que muestran qué tan cerca está la aguja del ángulo correcto. Un segundo prototipo probó la luz infrarroja para hacer visibles las venas.',
     },
     decisions: [
       {
@@ -242,24 +240,26 @@ const projects = [
       press: '',
     },
     media: {
-      cover: { file: 'cover.jpg', label: { en: 'Photo: device attached to the syringe', es: 'Foto: dispositivo anclado a la jeringa' } },
-      hero: { file: 'pcb-3d.png', label: { en: '3D render of the PCB, top view', es: 'Render 3D de la PCB, vista superior' } },
-      feature: { file: 'prototype.jpg', label: { en: 'Photo: full prototype, both devices', es: 'Foto: prototipo completo, ambos dispositivos' } },
+      cover: { file: 'prototype.webp', pos: '70% 60%', label: { en: 'The two devices of the prototype', es: 'Los dos dispositivos del prototipo' } },
+      hero: { file: 'pcb-3d-clean.png', label: { en: '3D render of the PCB in Altium', es: 'Render 3D de la PCB en Altium' } },
+      feature: { file: 'prototype.webp', label: { en: 'The two devices of the prototype', es: 'Los dos dispositivos del prototipo' } },
       gallery: [
-        { file: 'pcb-assembled.jpg', label: { en: 'Photo: assembled PCB', es: 'Foto: PCB ensamblada' } },
-        { file: 'led-indicator.jpg', label: { en: 'Photo: LED angle indicator on', es: 'Foto: indicación LED de ángulo encendida' } },
-        { file: 'enclosure.jpg', label: { en: 'Photo or render: enclosure', es: 'Foto o render: carcasa' } },
-        { file: 'ir-prototype.jpg', label: { en: 'Photo: infrared vein prototype', es: 'Foto: prototipo infrarrojo de venas' } },
+        { file: 'enclosure.png', wide: true, fit: 'contain', label: { en: 'Enclosure render: the board clips onto the syringe', es: 'Render de la carcasa: la tarjeta se ancla a la jeringa' } },
+        { file: 'schematic.png', wide: true, fit: 'contain', label: { en: 'Schematic: STM32, MPU-6050, LEDs, regulation and ST-Link', es: 'Esquemático: STM32, MPU-6050, LEDs, regulación y ST-Link' } },
       ],
       youtube: '',
-      layers: { top: 'layer-top.png', bottom: 'layer-bottom.png', silk: 'layer-silk.png' },
-      schematicPdf: 'schematic.pdf',
+      boardRatio: '662 / 799',
+      layers: [
+        { file: 'layer-top.png', chip: 'Top', color: '#E0443A', label: { en: 'Top layer', es: 'Capa superior' } },
+        { file: 'layer-bottom.png', chip: 'Bottom', color: '#3D5BF0', label: { en: 'Bottom layer', es: 'Capa inferior' } },
+      ],
+      schematicPdf: '',
     },
     hotspots: [
-      { x: 50, y: 45, title: { en: 'Microcontroller', es: 'Microcontrolador' }, text: { en: 'Reads the inclination and decides when the angle is inside the correct range.', es: 'Lee la inclinación y decide cuándo el ángulo está dentro del rango correcto.' } },
-      { x: 75, y: 30, title: { en: 'Angle sensing', es: 'Medición de ángulo' }, text: { en: 'Measures the syringe inclination during the insertion.', es: 'Mide la inclinación de la jeringa durante la inserción.' } },
-      { x: 25, y: 70, title: { en: 'LED indicator', es: 'Indicación LED' }, text: { en: 'Tells the user, at a glance, whether the angle is correct.', es: 'Le dice al usuario, de un vistazo, si el ángulo es correcto.' } },
-      { x: 20, y: 26, title: { en: 'Power', es: 'Alimentación' }, text: { en: 'Battery input and regulation for a handheld device.', es: 'Entrada de batería y regulación para un equipo de mano.' } },
+      { x: 33, y: 64, title: { en: 'STM32F103 microcontroller', es: 'Microcontrolador STM32F103' }, text: { en: 'Reads the MPU-6050 over I²C, computes the syringe angle and decides which LED to light.', es: 'Lee el MPU-6050 por I²C, calcula el ángulo de la jeringa y decide qué LED encender.' } },
+      { x: 57, y: 52, title: { en: 'Five-LED angle indicator', es: 'Indicador de ángulo con 5 LEDs' }, text: { en: 'Red, yellow, green, yellow, red, on the bottom side of the board so they face the user.', es: 'Rojo, amarillo, verde, amarillo y rojo, en la cara inferior de la tarjeta para que queden hacia el usuario.' } },
+      { x: 90, y: 62, title: { en: 'ST-Link (SWD) header', es: 'Conector ST-Link (SWD)' }, text: { en: 'SWDIO, SWCLK, 3V and GND for programming and debugging the STM32.', es: 'SWDIO, SWCLK, 3V y GND para programar y depurar el STM32.' } },
+      { x: 23, y: 5, title: { en: 'Power input', es: 'Entrada de alimentación' }, text: { en: '5 V input to an RT9193 regulator that supplies 3.3 V to the microcontroller and the sensor.', es: 'Entrada de 5 V hacia un regulador RT9193 que entrega 3,3 V al microcontrolador y al sensor.' } },
     ],
   },
 

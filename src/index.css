@@ -1289,6 +1289,12 @@ button {
   display: block;
   background: #050707;
 }
+.gallery--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.board-hero--photo:hover {
+  border-color: var(--line-2);
+}
 .gallery__wide {
   grid-column: 1 / -1;
 }

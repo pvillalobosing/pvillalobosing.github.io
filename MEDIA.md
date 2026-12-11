@@ -13,7 +13,18 @@ Falta solo `schematic.pdf`, si quieres mostrar el botón del esquemático (luego
 
 **Encuadre de fotos:** cada foto tiene un campo `pos` (por ejemplo `'50% 40%'`) en `src/data/projects.js`. Si una foto queda mal recortada, sube o baja el segundo número.
 
-## `public/media/line-follower/`
+## `public/media/line-follower/` ✅ con lo disponible
+
+Foto (`robot-web.jpg`, versión reducida de `robot.jpeg`) y video (`race-web.mp4`, comprimido de `video.mp4`).
+Sin archivos de PCB, la página muestra la foto en lugar del explorador (`board: false`). Si consigues el render y las capas,
+quita esa línea y agrega `layers` como en el minisumo RC.
+
+## `public/media/venaguia/` ✅ listo
+
+Render sin fondo (`pcb-3d-clean.png`), foto del prototipo, render de la carcasa, esquemático y las 2 capas.
+Falta solo el enlace del periódico en `links.press`.
+
+## (referencia anterior) `public/media/line-follower/`
 
 | Archivo | Qué es | Dónde aparece |
 |---|---|---|

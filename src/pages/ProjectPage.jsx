@@ -63,6 +63,11 @@ function RobotPage({ p, index }) {
 
       <section className="container">
         <Reveal>
+          {m.board === false ? (
+            <div className="board-hero board-hero--photo">
+              <Media src={mediaUrl(p.id, m.hero.file)} label={m.hero.label} ratio="16 / 9" fit="contain" eager />
+            </div>
+          ) : (
           <a className="board-hero" href={href.board(p.id)}>
             <Media src={mediaUrl(p.id, m.hero.file)} label={m.hero.label} ratio="16 / 9" fit="contain" eager className={m.hero.tall ? 'media--tall' : ''} />
             <span className="board-hero__chips">
@@ -78,6 +83,7 @@ function RobotPage({ p, index }) {
               {t(ui.exploreBoard)}
             </span>
           </a>
+          )}
         </Reveal>
       </section>
 
@@ -111,7 +117,7 @@ function RobotPage({ p, index }) {
         <Reveal>
           <Eyebrow>{t(ui.gallery)}</Eyebrow>
         </Reveal>
-        <div className="gallery">
+        <div className={`gallery${m.gallery.length === 0 ? ' gallery--solo' : ''}`}>
           <Reveal className={`video${!m.youtube && (m.feature || m.video) ? ' video--photo' : ''}`}>
             {!m.youtube && m.video ? (
               <video
@@ -146,6 +152,7 @@ function RobotPage({ p, index }) {
               </div>
             )}
           </Reveal>
+          {m.gallery.length > 0 && (
           <div className="gallery__grid">
             {m.gallery.map((g, i) => (
               <Reveal key={g.file} delay={i * 60} className={g.wide ? 'gallery__wide' : ''}>
@@ -153,6 +160,7 @@ function RobotPage({ p, index }) {
               </Reveal>
             ))}
           </div>
+          )}
         </div>
       </section>
 
