@@ -216,6 +216,14 @@ function CasePage({ p, index }) {
         </Reveal>
       </section>
 
+      {p.illustration && (
+        <section className="container">
+          <Reveal className="case-illustration">
+            <img src={mediaUrl(p.id, p.illustration)} alt={t(ui.illustrationAlt)} loading="eager" />
+          </Reveal>
+        </section>
+      )}
+
       <section className="container">
         <Reveal className="arch-panel">
           <Eyebrow>{t(ui.architecture)}</Eyebrow>

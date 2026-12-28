@@ -1289,6 +1289,22 @@ button {
   display: block;
   background: #050707;
 }
+.case-illustration {
+  margin-bottom: 28px;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  background: radial-gradient(ellipse at center, rgba(61, 220, 132, 0.07), transparent 70%), #0b100f;
+  overflow: hidden;
+}
+.case-illustration img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+}
+.media--illustration img {
+  background: #0b100f;
+}
 .gallery--solo {
   grid-template-columns: minmax(0, 1fr);
 }

@@ -4,7 +4,7 @@
 //                  project you can show openly, not only robots.
 // links.code: false hides the GitHub button; links.press shows an article button.
 // media.feature: a photo shown in the video slot when there is no video.
-// kind: 'case'  -> confidential case study (block diagram, no photos)
+// kind: 'case'  -> confidential case study (block diagram + an illustrated board, no photos)
 //
 // IMAGES: put each file in public/media/<project id>/ with the exact name
 // listed under `media`. While a file is missing, the site shows a placeholder
@@ -265,6 +265,8 @@ const projects = [
   {
     id: 'field-monitoring',
     kind: 'case',
+    // Generic drawing in the site's style, not the real board (public/media/<id>/).
+    illustration: 'illustration.svg',
     title: { en: 'Wireless field monitoring system', es: 'Sistema inalámbrico de monitoreo en campo' },
     cardTitle: { en: 'Wireless field monitoring', es: 'Monitoreo inalámbrico en campo' },
     eyebrow: { en: 'PROFESSIONAL WORK · AGRO-INDUSTRIAL', es: 'TRABAJO PROFESIONAL · AGROINDUSTRIA' },
@@ -308,6 +310,8 @@ const projects = [
   {
     id: 'dosing-device',
     kind: 'case',
+    // Generic drawing in the site's style, not the real board (public/media/<id>/).
+    illustration: 'illustration.svg',
     title: { en: 'Precision dosing device', es: 'Dispositivo de dosificación de precisión' },
     cardTitle: { en: 'Precision dosing device', es: 'Dosificador de precisión' },
     eyebrow: { en: 'PROFESSIONAL WORK · AGRO-INDUSTRIAL', es: 'TRABAJO PROFESIONAL · AGROINDUSTRIA' },
@@ -351,6 +355,8 @@ const projects = [
   {
     id: 'solar-sign',
     kind: 'case',
+    // Generic drawing in the site's style, not the real board (public/media/<id>/).
+    illustration: 'illustration.svg',
     title: { en: 'Solar LED road sign', es: 'Señal LED solar para vías' },
     cardTitle: { en: 'Solar LED road sign', es: 'Señal LED solar' },
     eyebrow: { en: 'PROFESSIONAL WORK · ROAD INFRASTRUCTURE', es: 'TRABAJO PROFESIONAL · INFRAESTRUCTURA VIAL' },
